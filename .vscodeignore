@@ -1,0 +1,6 @@
+samples/**
+.github/**
+.gitignore
+**/*.vsix
+node_modules/**
+

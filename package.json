@@ -1,0 +1,83 @@
+{
+  "name": "dotnet-studio-toolbar",
+  "displayName": ".NET Studio Toolbar",
+  "description": "Visual Studio-like Run / Debug / Build buttons, startup profile + Debug/Release switcher, arguments editor and test buttons for .NET projects (uses C# Dev Kit).",
+  "version": "0.4.0",
+  "publisher": "DennyKot",
+  "author": "Denys Kotenko",
+  "repository": { "type": "git", "url": "https://github.com/DennyKot/.NET-Studio-Toolbar.git" },
+  "bugs": { "url": "https://github.com/DennyKot/.NET-Studio-Toolbar/issues" },
+  "homepage": "https://github.com/DennyKot/.NET-Studio-Toolbar#readme",
+  "keywords": ["dotnet", "csharp", "run", "debug", "toolbar", "visual studio"],
+  "license": "MIT",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Debuggers"],
+  "extensionDependencies": ["ms-dotnettools.csdevkit"],
+  "activationEvents": ["workspaceContains:**/*.csproj", "onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "configurationDefaults": {
+      "testing.openTesting": "openOnTestStart",
+      "testing.automaticallyOpenTestResults": "openOnTestStart",
+      "testing.followRunningTest": true,
+      "testing.alwaysRevealTestOnStateChange": true,
+      "testing.showAllMessages": true
+    },
+    "commands": [
+      { "command": "dotnetRun.selectProfile", "title": "Select Startup Profile", "category": ".NET Run", "icon": "$(list-selection)" },
+      { "command": "dotnetRun.toggleConfiguration", "title": "Switch Debug / Release", "category": ".NET Run", "icon": "$(gear)" },
+      { "command": "dotnetRun.editArguments", "title": "Edit Arguments / Environment Variables", "category": ".NET Run", "icon": "$(symbol-parameter)" },
+      { "command": "dotnetRun.run", "title": "Run (Ctrl+F5)", "category": ".NET Run", "icon": "$(run-all)" },
+      { "command": "dotnetRun.debug", "title": "Start Debugging (F5)", "category": ".NET Run", "icon": "$(debug-alt)" },
+      { "command": "dotnetRun.pause", "title": "Pause", "category": ".NET Run", "icon": "$(debug-pause)" },
+      { "command": "dotnetRun.continue", "title": "Continue", "category": ".NET Run", "icon": "$(debug-continue)" },
+      { "command": "dotnetRun.restart", "title": "Restart", "category": ".NET Run", "icon": "$(debug-restart)" },
+      { "command": "dotnetRun.stop", "title": "Stop", "category": ".NET Run", "icon": "$(debug-stop)" },
+      { "command": "dotnetRun.build", "title": "Build Project", "category": ".NET Run", "icon": "$(tools)" },
+      { "command": "dotnetRun.rebuild", "title": "Rebuild Project", "category": ".NET Run", "icon": "$(refresh)" },
+      { "command": "dotnetRun.clean", "title": "Clean Project", "category": ".NET Run", "icon": "$(clear-all)" },
+      { "command": "dotnetRun.runFileTests", "title": "Run Tests in File", "category": ".NET Run", "icon": "$(beaker)" },
+      { "command": "dotnetRun.debugFileTests", "title": "Debug Tests in File", "category": ".NET Run", "icon": "$(bug)" },
+      { "command": "dotnetRun.rerunFailedTests", "title": "Rerun Failed Tests", "category": ".NET Run", "icon": "$(history)" },
+      { "command": "dotnetRun.coverageFileTests", "title": "Run Tests in File with Coverage", "category": ".NET Run", "icon": "$(coverage)" },
+      { "command": "dotnetRun.goToImplementation", "title": "Go to Implementation (incl. DI)", "category": ".NET Run" }
+    ],
+    "configuration": {
+      "title": ".NET Run",
+      "properties": {
+        "dotnetRun.shiftClickGoToImplementation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Shift+click on an interface or interface member goes to its implementation(s) instead of extending the selection."
+        }
+      }
+    },
+    "keybindings": [
+      { "command": "dotnetRun.goToImplementation", "key": "ctrl+f12", "when": "editorTextFocus && editorLangId == csharp" },
+      { "command": "dotnetRun.goToImplementation", "key": "ctrl+shift+f12", "when": "editorTextFocus && editorLangId == csharp" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "dotnetRun.goToImplementation", "group": "navigation@1", "when": "editorLangId == csharp" }
+      ],
+      "editor/title": [
+        { "command": "dotnetRun.selectProfile", "group": "navigation@-100" },
+        { "command": "dotnetRun.run", "group": "navigation@-99", "when": "!inDebugMode" },
+        { "command": "dotnetRun.debug", "group": "navigation@-98", "when": "!inDebugMode" },
+        { "command": "dotnetRun.pause", "group": "navigation@-97", "when": "inDebugMode && debugState == 'running'" },
+        { "command": "dotnetRun.continue", "group": "navigation@-97", "when": "inDebugMode && debugState == 'stopped'" },
+        { "command": "dotnetRun.restart", "group": "navigation@-96", "when": "inDebugMode" },
+        { "command": "dotnetRun.stop", "group": "navigation@-95", "when": "inDebugMode" },
+        { "command": "dotnetRun.build", "group": "navigation@-94", "when": "!inDebugMode" },
+        { "command": "dotnetRun.runFileTests", "group": "navigation@-90", "when": "dotnetRun.isTestFile" },
+        { "command": "dotnetRun.debugFileTests", "group": "navigation@-89", "when": "dotnetRun.isTestFile" },
+        { "command": "dotnetRun.rerunFailedTests", "group": "navigation@-88", "when": "dotnetRun.isTestFile" },
+        { "command": "dotnetRun.coverageFileTests", "group": "navigation@-87", "when": "dotnetRun.isTestFile" },
+        { "command": "dotnetRun.rebuild", "group": "1_dotnetRun@1" },
+        { "command": "dotnetRun.clean", "group": "1_dotnetRun@2" },
+        { "command": "dotnetRun.toggleConfiguration", "group": "1_dotnetRun@3" },
+        { "command": "dotnetRun.editArguments", "group": "1_dotnetRun@4" }
+      ]
+    }
+  }
+}
